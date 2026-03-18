@@ -1,0 +1,22 @@
+- name: Instalar y configurar nginx
+  hosts: webservers
+  become: yes
+
+  tasks:
+
+    - name: Instalar nginx
+      apt:
+        name: nginx
+        state: present
+        update_cache: yes
+
+    - name: Copiar pagina web
+      copy:
+        src: site/index.html
+        dest: /var/www/html/index.html
+
+    - name: Iniciar nginx
+      service:
+        name: nginx
+        state: started
+        enabled: true
